@@ -1,0 +1,156 @@
+*{
+    margin: 0px;
+    padding:0px;
+    box-sizing: border-box;
+}
+ html, body{height: 100%;}
+
+ body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef4ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+ }
+
+ /* container = the combined card (left + right panels) */
+ .container{
+    display:flex;  /* place children side-by-side */
+    gap: 24px;  /* space between the two panels */
+    width: min(720px, 96%); /* make it responsive */
+    align-items: stretch;   /* make both panels equal height. align-items: stretch; makes all flex items 
+    stretch to fill the container’s width. */
+    justify-content: center;
+ }
+
+ /* quick visible panel styles so you can see the layout */
+.card-result,
+.summary {
+    flex:1; /* each panel takes equal space.Use flex: 1; when you want automatic equal distribution. */
+    min-width: 220px;
+    padding: 2rem;
+    border-radius: 16px;
+}
+
+
+/* SCORE CIRCLE */
+.score{
+    width: 150px; /*circle size*/
+    height: 150px;
+    border-radius: 50%;  /* makes it round */
+    background: linear-gradient(to bottom, #4e21ca, #2a0e64); /*linear-gradient(...) → creates a 
+    gradient that smoothly blends two or more colors.to bottom → the gradient flows from top to bottom.
+    #4e21ca → the starting color (top).#2a0e64 → the ending color (bottom).General Syntax
+    background: linear-gradient(direction, color-stop1, color-stop2, ...);*/
+    display: flex;       /* center text inside */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem auto; /* space + center horizontally *What does auto mean?
+    For horizontal margins (left and right), auto tells the browser:“Take up any leftover space 
+    equally on both sides.”This effectively centers the element horizontally within its container 
+    (but only if the element has a set width smaller than the container).
+    For vertical margins (top and bottom), auto has no effect in normal block layout — the browser 
+    just treats it as 0. (Only in flexbox/grid, margin: auto; can push elements vertically too).*/
+    color: white;
+}
+
+.score .number{
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.score.total{
+    font-size: 0.9rem;
+    color: #c5baff;   /* lighter shade */
+}
+
+.card-result{
+    flex: 1;
+    padding: 2rem;
+    border-radius: 16px;
+    background: linear-gradient(to bottom, #7857ff, #2e2be9);
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-result h2{
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #d7cfff;  /* softer white */
+}
+
+#remarks{
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.card-result p{
+    font-size: 0.9rem;
+    color: #d7cfff;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.summary{
+    flex: 1;
+    padding: 2rem;
+    border-radius: 16px;
+    background: #ffffff; /*When you use background: in CSS, it’s a 
+    shorthand property. It can set all background-related properties at once, not just color.*/
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.summary h2{
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #303b59;
+    margin-bottom: 1rem;
+}
+
+.summary ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.summary li{
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.reaction { background: #fff6f6; color: #ff5757; }
+.memory   { background: #fffbea; color: #ffb01f; }
+.verbal   { background: #f2fbfa; color: #00bd91; }
+.visual   { background: #f3f3fd; color: #1125d6; }
+
+.summary button{
+    background: #303b59;     /* dark blue */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.summary button:hover {
+  background: linear-gradient(to right, #7857ff, #2e2be9);
+}
